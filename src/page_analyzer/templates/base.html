@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizador de páginas</title>
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+  <header class="bg-slate-900 text-white">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center gap-6">
+      <a href="{{ url_for('index') }}" class="text-xl font-semibold tracking-tight hover:text-slate-200">Analizador de pÁginas</a>
+      <a href="{{ url_for('urls_index') }}" class="text-slate-300 hover:text-white">Sitios</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="max-w-4xl w-full mx-auto px-4 mt-4 space-y-2">
+        {% for category, message in messages %}
+          <div role="alert" class="px-4 py-3 rounded-md border {{ 'bg-red-50 border-red-300 text-red-800' if category == 'danger' else 'bg-emerald-50 border-emerald-300 text-emerald-800' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="flex-grow max-w-4xl wfull mx-auto px-4 py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-slate-200 py-4 text-center text-sm text-slate-500">
+    <a href="https://codica.la" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Códica</a>
+  </footer>
+</body>
+</html>

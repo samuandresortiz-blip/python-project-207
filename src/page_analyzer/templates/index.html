@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-slate-100 border border-slate-200 rounded-xl p-8 md:p-12">
+  <h1 class="text-4xl md:text-5xl font-light text-slate-900 mb-3">Analizador de páginas</h1>
+  <p class="text-lg text-slate-600 mb-6">Comprueba gratis si los sitios web son aptos para SEO</p>
+  <form action="{{ url_for('urls_post') }}" method="post" class="flex flex-col sm:flex-row gap-3">
+    <input
+      type="text"
+      name="url"
+      value="{{ url | default('') }}"
+      placeholder="https://www.example.com"
+      required
+      class="flex-grow rounded-md border-slate-300 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+    />
+    <button
+      type="submit"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-md uppercase transition">
+      Comprobar
+    </button>
+  </form>
+</div>
+{% endblock %}
