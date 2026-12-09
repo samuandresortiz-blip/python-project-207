@@ -1,7 +1,17 @@
+from datetime import datetime
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, render_template
+from flask import Flask, abort, flash, redirect, render_template, request, url_for
+
+from page_analyzer.db import (
+    get_all_urls,
+    get_connection,
+    get_url_by_id,
+    get_url_by_name,
+    insert_url,
+)
+from page_analyzer.url_validator import normalize_and_validate
 
 load_dotenv()
 
@@ -16,9 +26,35 @@ def index():
 
 @app.get("/urls")
 def urls_index():
-    return render_template("index.html")
+    with get_connection() as conn:
+        urls = get_all_urls(conn)
+    return render_template("urls.html", urls=urls)
 
 
 @app.post("/urls")
 def urls_post():
-    return render_template("index.html")
+    raw_url = request.form.get("url", "").strip()
+    normalized_url = normalize_and_validate(raw_url)
+
+    if not normalized_url:
+        flash("URL no válido", "danger")
+        return render_template("index.html", url=raw_url), 422
+
+    with get_connection() as conn:
+        existing = get_url_by_name(conn, normalized_url)
+        if existing:
+            flash("La pÁgina ya existe", "info")
+            return redirect(url_for("url_show", url_id=existing["id"]))
+
+        url_id = insert_url(conn, normalized_url, datetime.now())
+        flash("La página se agregó correctamente", "success")
+        return redirect(url_for("url_show", url_id=url_id))
+
+
+@app.get("/urls/<int:url_id>")
+def url_show(url_id):
+    with get_connection() as conn:
+        url = get_url_by_id(conn, url_id)
+    if not url:
+        abort(404)
+    return render_template("url.html", url=url)

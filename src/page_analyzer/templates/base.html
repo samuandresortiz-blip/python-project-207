@@ -16,9 +16,9 @@
 
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
-      <div class="max-w-4xl w-full mx-auto px-4 mt-4 space-y-2">
+      <div class="max-w-5xl w-full mx-auto px-4 mt-4 space-y-2">
         {% for category, message in messages %}
-          <div role="alert" class="px-4 py-3 rounded-md border {{ 'bg-red-50 border-red-300 text-red-800' if category == 'danger' else 'bg-emerald-50 border-emerald-300 text-emerald-800' }}">
+          <div role="alert" class="px-4 py-3 rounded-md border {{ 'bg-red-50 border-red-300 text-red-800' if category == 'danger' else 'bg-blue-50 border-blue-300 text-blue-800' if category == 'info' else 'bg-emerald-50 border-emerald-300 text-emerald-800' }}">
             {{ message }}
           </div>
         {% endfor %}
@@ -26,7 +26,7 @@
     {% endif %}
   {% endwith %}
 
-  <main class="flex-grow max-w-4xl wfull mx-auto px-4 py-10">
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-10">
     {% block content %}{% endblock %}
   </main>
 
