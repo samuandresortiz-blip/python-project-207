@@ -9,7 +9,9 @@ from page_analyzer.db import (
     get_connection,
     get_url_by_id,
     get_url_by_name,
+    get_url_checks,
     insert_url,
+    insert_url_check,
 )
 from page_analyzer.url_validator import normalize_and_validate
 
@@ -43,7 +45,7 @@ def urls_post():
     with get_connection() as conn:
         existing = get_url_by_name(conn, normalized_url)
         if existing:
-            flash("La pÁgina ya existe", "info")
+            flash("La página ya existe", "info")
             return redirect(url_for("url_show", url_id=existing["id"]))
 
         url_id = insert_url(conn, normalized_url, datetime.now())
@@ -55,6 +57,18 @@ def urls_post():
 def url_show(url_id):
     with get_connection() as conn:
         url = get_url_by_id(conn, url_id)
-    if not url:
-        abort(404)
-    return render_template("url.html", url=url)
+        if not url:
+            abort(404)
+        checks = get_url_checks(conn, url_id)
+    return render_template("url.html", url=url, checks=checks)
+
+
+@app.post("/urls/<int:url_id>/checks")
+def url_check_post(url_id):
+    with get_connection() as conn:
+        url = get_url_by_id(conn, url_id)
+        if not url:
+            abort(404)
+        insert_url_check(conn, url_id, datetime.now())
+    flash("La página fue verificada correctamente", "success")
+    return redirect(url_for("url_show", url_id=url_id))

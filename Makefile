@@ -18,7 +18,7 @@ start:
 	uv run gunicorn -w 5 -b 0.0.0.0:$(PORT) page_analyzer:app
 
 init-db:
-	psql -d "$(DATABASE_URL)" -tAc "SELECT to_regclass('urls')" | grep -q urls || psql -a -d "$(DATABASE_URL)" -f database.sql
+	psql -d "$(DATABASE_URL)" -tAc "SELECT to_regclass('url_checks')" | grep -q url_checks || psql -a -d "$(DATABASE_URL)" -f database.sql
 
 render-start: init-db
 	uv run gunicorn -w 1 -b 0.0.0.0:$(PORT) page_analyzer:app
