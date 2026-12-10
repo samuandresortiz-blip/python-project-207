@@ -1,6 +1,7 @@
 import os
 from datetime import datetime
 
+import requests
 from dotenv import load_dotenv
 from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
@@ -69,6 +70,20 @@ def url_check_post(url_id):
         url = get_url_by_id(conn, url_id)
         if not url:
             abort(404)
-        insert_url_check(conn, url_id, datetime.now())
+
+        try:
+            response = requests.get(url["name"], timeout=10)
+            response.raise_for_status()
+        except requests.RequestException:
+            flash("Ocurrió un error durante la verificación", "danger")
+            return redirect(url_for("url_show", url_id=url_id))
+
+        insert_url_check(
+            conn,
+            url_id,
+            datetime.now(),
+            status_code=response.status_code,
+        )
+
     flash("La página fue verificada correctamente", "success")
     return redirect(url_for("url_show", url_id=url_id))
