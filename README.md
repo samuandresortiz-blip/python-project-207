@@ -1,6 +1,6 @@
 ## Enlace a la aplicación desplegada
 
-https://TU-URL-REAL.onrender.com
+PON_AQUI_TU_URL_DE_RENDER
 
 # Analizador de páginas
 
