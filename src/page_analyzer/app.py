@@ -14,6 +14,7 @@ from page_analyzer.db import (
     insert_url,
     insert_url_check,
 )
+from page_analyzer.page_parser import parse_html
 from page_analyzer.url_validator import normalize_and_validate
 
 load_dotenv()
@@ -78,11 +79,15 @@ def url_check_post(url_id):
             flash("Ocurrió un error durante la verificación", "danger")
             return redirect(url_for("url_show", url_id=url_id))
 
+        seo_data = parse_html(response.text)
         insert_url_check(
             conn,
             url_id,
             datetime.now(),
             status_code=response.status_code,
+            h1=seo_data["h1"],
+            title=seo_data["title"],
+            description=seo_data["description"],
         )
 
     flash("La página fue verificada correctamente", "success")
