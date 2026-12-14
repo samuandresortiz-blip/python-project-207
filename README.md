@@ -1,43 +1,27 @@
 ## Enlace a la aplicación desplegada
 
-[PEGA_AQUI_TU_URL_REAL_DE_RENDER](https://python-project-207-evgy.onrender.com)
+[https://python-project-207-evgy.onrender.com](https://python-project-207-evgy.onrender.com)
 
 # Analizador de páginas
 
 [![hexlet-check](https://github.com/samuandresortiz-blip/python-project-207/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/samuandresortiz-blip/python-project-207/actions)
 
-En este proyecto vas a crear una app web real que analiza páginas, guarda los resultados en una base de datos y se publica en línea.
-También aprenderás a usar integración continua (CI), como en los proyectos profesionales.
+Aplicación web construida con Flask y PostgreSQL que analiza sitios web, verifica su código de estado HTTP y extrae etiquetas SEO básicas (`h1`, `title` y `description`).
 
 Proyecto de aprendizaje de Códica: https://app.codica.la/programs/python
-Así debería funcionar: https://files.hexlet.app/a/rldh42
 
 ## Stack
 
-- Python
+- Python 3.12+
+- Flask
+- PostgreSQL (`psycopg`)
+- BeautifulSoup4 y `requests`
+- Gunicorn
+- Tailwind CSS
 
 ## Instalación
 
-<!-- Describa la instalación: clonación, dependencias, variables de entorno -->
-
-```bash
-git clone https://github.com/samuandresortiz-blip/python-project-207.git
-cd python-project-207
-```
-
-## Uso
-
-<!-- Agregue ejemplos de ejecución y una grabación de asciinema: esto es lo que miran los empleadores -->
-
----
-
-<details>
-<summary>Pruebas automáticas de Códica</summary>
-
-Las pruebas se ejecutan en cada commit. El archivo `.github/workflows/hexlet-check.yml` es el responsable de ejecutarlas: no lo elimine ni lo renombre, y no cambie el nombre del repositorio.
-
-</details>
-
-## Acerca de Códica
-
-[Códica](https://app.codica.la/) es una escuela de programación: programas de aprendizaje propios con práctica, apoyo de mentores y proyectos reales que quedan en su currículum. Este repositorio es uno de esos proyectos.
+1. Clona el repositorio:
+   ```bash
+   git clone [https://github.com/samuandresortiz-blip/python-project-207.git](https://github.com/samuandresortiz-blip/python-project-207.git)
+   cd python-project-207
