@@ -23,3 +23,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/page_analyzer"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
