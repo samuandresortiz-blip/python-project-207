@@ -1,10 +1,10 @@
 [project]
 name = "page-analyzer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Analizador de páginas web con Flask y PostgreSQL"
 readme = "README.md"
 authors = [
-    { name = "Tu Nombre", email = "tu_email@ejemplo.com" }
+    { name = "Samuel Andrés Ortiz", email = samuandresortiz@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
