@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Analizador de páginas web con Flask y PostgreSQL"
 readme = "README.md"
 authors = [
-    { name = "Samuel Andrés Ortiz", email = samuandresortiz@gmail.com" }
+    { name = "Samuel Andrés Ortiz", email = "samuandresortiz@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
